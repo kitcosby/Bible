@@ -20,10 +20,11 @@ flowchart LR
     E4["KJV word data (Crosswire)"]
     E5["YLT verse data (eng-ylt)"]
     E6["BDB / Strong's lexicon data"]
+    E7["bible-project (live successor system)"]
     subgraph SYS["Bible database build system — system boundary"]
         P0("Bible database build system")
+        D0[("D0 bible.db (SQLite, git-ignored)")]
     end
-    D0[("D0 bible.db (SQLite, git-ignored)")]
     E1 -->|"build commands and source pins"| P0
     P0 -->|"verification reports (crosswalk, assembly)"| E1
     E2 -->|"Hebrew word lists (BibleFull (v 1).xlsx, Prophets.xlsx)"| P0
@@ -33,9 +34,10 @@ flowchart LR
     E6 -->|"dictionary glosses (TSV)"| P0
     P0 -->|"assembled corpus tables"| D0
     D0 -->|"read-only corpus"| E1
+    P0 -->|"build outputs written into the live project's tree (hardcoded paths: bible.db, worker-out/canon)"| E7
 ```
 
-Boundary note: the system boundary is the batch build pipeline. Everything Kit-authored or public-domain flows in from the left; the only persistent output inside the boundary is the git-ignored `bible.db`. There is no website, no API, and no second reader at this level — the sole consumer is Kit.
+Boundary note: the system boundary is the batch build pipeline. Everything Kit-authored or public-domain flows in from the left; the only persistent output inside the boundary is the git-ignored `bible.db`. There is no website, no API, and no second reader at this level — the sole consumer of the corpus is Kit. One relationship crosses the boundary in the other direction: as committed, the scripts' hardcoded working paths point into the live project's tree, so the build's outputs land in `bible-project`, the successor system drawn at the right — this repo is a frozen snapshot of that build, not a closed world.
 
 ## 2. Level-1 data flow diagram
 
@@ -218,7 +220,7 @@ Reading notes: `KJV_RENDERINGS` is the junction entity for the M:N relationship 
 
 ## Currency
 
-Current as of 2026-09-28. The only commit since 2026-09-28T00:00:00Z is `08e92d73` ("docs: add SAD architecture doc") — this doc's predecessor. No code, schema, or data changes since the 2026-09-20/21 build. The repo remains frozen and superseded by `bible-project`.
+Current as of 2026-09-28 for code, schema, and data. The only commit between 2026-09-28 and 2026-12-19 was `08e92d73` ("docs: add SAD architecture doc") — this doc's predecessor. A docs-only revision on 2026-12-19 corrected the §1 context diagram: `D0 bible.db` moved inside the system boundary its note places it in, and the `bible-project` successor system drawn as an external entity. No code, schema, or data changes since the 2026-09-20/21 build. The repo remains frozen and superseded by `bible-project`.
 
 ## Open uncertainties
 
